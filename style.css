@@ -1,0 +1,115 @@
+/* style.css — mise en page simple pour l'étape 1 */
+
+:root{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --border: #d0d6e0;
+  --text: #222;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(20,30,60,0.06);
+  --gap: 20px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:24px;
+}
+
+/* Container central */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+}
+
+/* Header */
+header{ text-align:center; margin-bottom:18px; }
+h1{ font-size:1.4rem; margin:0; }
+
+/* Controls (input + bouton) */
+.controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+.controls label{ font-size:0.95rem; }
+input[type=number]{
+  width:84px;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  font-size:1rem;
+}
+button{
+  padding:8px 14px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:linear-gradient(180deg,#fff,#f3f4f6);
+  cursor:pointer;
+  font-size:1rem;
+}
+button:active{ transform:translateY(1px); }
+
+/* Zone des tours */
+.towers{
+  display:flex;
+  justify-content:center;
+  gap:var(--gap);
+  align-items:flex-end;
+  min-height:260px;
+  margin-top:6px;
+}
+
+/* Chaque tour */
+.tower{
+  width:220px;
+  height:260px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  padding-bottom:18px;
+  position:relative;
+  box-shadow:var(--shadow);
+  overflow:visible;
+}
+
+/* Le "pieu" (peg) vertical */
+.peg{
+  width:10px;
+  height:150px;
+  background:var(--muted);
+  position:absolute;
+  top:28px;
+  left:50%;
+  transform:translateX(-50%);
+  border-radius:6px;
+}
+
+/* Label bas de la tour */
+.tower-label{
+  position:absolute;
+  bottom:6px;
+  font-size:0.95rem;
+  color:#444;
+}
+
+/* Responsiveness */
+@media (max-width:800px){
+  .towers{ flex-direction:column; align-items:center; min-height:0; }
+  .tower{ width:86%; max-width:360px; height:180px; margin-bottom:12px; }
+  .peg{ height:100px; top:18px; }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tours de Hanoï — TP Étape 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Tours de Hanoï — Étape 1</h1>
+    </header>
+
+    <!-- Contrôles -->
+    <section class="controls" aria-label="Contrôles">
+      <label for="ringsInput">Nombre d’anneaux :</label>
+      <input id="ringsInput" type="number" min="1" max="10" value="3" />
+      <button id="startBtn" type="button">Démarrer</button>
+    </section>
+
+    <!-- Zone des tours -->
+    <section class="towers" aria-label="Zone des tours" role="application">
+      <div id="tower-0" class="tower" data-index="0" aria-label="Tour 1">
+        <div class="peg" aria-hidden="true"></div>
+        <div class="tower-label">Tour 1</div>
+      </div>
+
+      <div id="tower-1" class="tower" data-index="1" aria-label="Tour 2">
+        <div class="peg" aria-hidden="true"></div>
+        <div class="tower-label">Tour 2</div>
+      </div>
+
+      <div id="tower-2" class="tower" data-index="2" aria-label="Tour 3">
+        <div class="peg" aria-hidden="true"></div>
+        <div class="tower-label">Tour 3</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
