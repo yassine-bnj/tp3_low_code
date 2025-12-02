@@ -3,61 +3,167 @@
   box-sizing: border-box;
 }
 
+/* --- Variables de thème --- */
+:root {
+  --bg-primary: #f8f9fc;
+  --bg-secondary: white;
+  --text-primary: #2c3e50;
+  --shadow: rgba(0, 0, 0, 0.12);
+  --shadow-strong: rgba(0, 0, 0, 0.2);
+  --tour-color: #2c3e50;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #121826;
+  --bg-secondary: #1e293b;
+  --text-primary: #e2e8f0;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --shadow-strong: rgba(0, 0, 0, 0.6);
+  --tour-color: #cbd5e1;
+}
+
+/* --- Corps de la page --- */
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   text-align: center;
-  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+  background: var(--bg-primary);
+  color: var(--text-primary);
   padding: 25px;
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  transition: background 0.3s, color 0.3s;
 }
 
 h1 {
-  color: #2c3e50;
+  color: var(--text-primary);
   margin: 15px 0 20px;
   font-size: 2.4rem;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.controls {
-  margin: 15px 0 30px;
+/* --- Barre de contrôle --- */
+.controls-bar {
+  background: var(--bg-secondary);
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
   align-items: center;
+  gap: 14px;
+  margin: 20px 0 30px;
+  max-width: 550px;
 }
 
-input, button {
-  padding: 10px 16px;
+.controls-bar label {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.controls-bar input {
+  width: 80px;
+  text-align: center;
   font-size: 16px;
+  padding: 8px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  background: white;
+}
+
+[data-theme="dark"] .controls-bar input {
+  background: #334155;
+  border-color: #475569;
+  color: white;
+}
+
+.controls-bar input:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+  outline: none;
+}
+
+/* Boutons génériques */
+.controls-bar button {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
   border: none;
   border-radius: 8px;
-  background: white;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  transition: all 0.2s ease;
-}
-
-input:focus, button:focus {
-  outline: none;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-}
-
-button {
-  background: #3498db;
-  color: white;
-  font-weight: bold;
   cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 6px var(--shadow);
 }
 
-button:hover {
-  background: #2980b9;
+/* Démarrer (vert) */
+#demarrer {
+  background: #27ae60;
+  color: white;
+}
+
+#demarrer:hover {
+  background: #219653;
   transform: translateY(-2px);
+  box-shadow: 0 5px 10px var(--shadow-strong);
 }
 
+/* Démo (rouge) */
+#demo {
+  background: #e74c3c;
+  color: white;
+}
+
+#demo:hover {
+  background: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px var(--shadow-strong);
+}
+
+#demo:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Reset (orange) */
+#reset {
+  background: #f39c12;
+  color: white;
+}
+
+#reset:hover {
+  background: #d35400;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px var(--shadow-strong);
+}
+
+/* Thème (icône) */
+#toggle-theme {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 2px solid var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+#toggle-theme:hover {
+  transform: rotate(15deg);
+}
+
+/* --- Zone de jeu --- */
 .tours {
   display: flex;
   justify-content: center;
@@ -75,29 +181,29 @@ button:hover {
   position: relative;
 }
 
-/* Poteau (style plus élégant) */
+/* Poteau */
 .tour::before {
   content: "";
   position: absolute;
   width: 8px;
   height: 220px;
-  background: #2c3e50;
+  background: var(--tour-color);
   top: 30px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
   border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 4px var(--shadow);
 }
 
 /* Base */
 .base {
   width: 160px;
   height: 16px;
-  background: #2c3e50;
+  background: var(--tour-color);
   border-radius: 4px;
   margin-top: 10px;
-  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 3px 6px var(--shadow-strong);
 }
 
 /* Anneaux */
@@ -116,12 +222,12 @@ button:hover {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   transition: all 0.25s ease;
   cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .anneau:hover {
   transform: scale(1.03);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .anneau.selectionne {
@@ -130,93 +236,50 @@ button:hover {
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
 }
 
-/* Animations au déplacement (optionnel, via JS ajout de classe) */
-.anneau.animer-deplacement {
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-/* Barre de contrôle (navbar) */
-.controls-bar {
-  background: white;
-  padding: 16px 24px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+/* --- Statistiques --- */
+.stats {
   display: flex;
+  gap: 20px;
+  margin: 15px 0;
+  font-weight: bold;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  padding: 10px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px var(--shadow);
+  max-width: 500px;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  gap: 14px;
-  margin: 20px 0 30px;
-  max-width: 500px;
 }
 
-.controls-bar label {
-  font-weight: 600;
-  color: #2c3e50;
-  font-size: 1.05rem;
-  white-space: nowrap;
-}
-
-.controls-bar input {
-  width: 80px;
-  text-align: center;
-  font-size: 16px;
-  padding: 8px;
-  border: 2px solid #ddd;
-  border-radius: 8px;
-  transition: border-color 0.25s, box-shadow 0.25s;
-}
-
-.controls-bar input:focus {
-  border-color: #3498db;
-  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-}
-
-.controls-bar button {
-  padding: 10px 20px;
-  font-size: 16px;
-  font-weight: bold;
+/* --- Message de victoire --- */
+.victoire-message {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
   background: #27ae60;
   color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-}
-
-.controls-bar button:hover {
-  background: #219653;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-}
-
-.controls-bar button:active {
-  transform: translateY(0);
-}
-
-.controls-bar #demo {
-  background: #e74c3c; 
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  font-size: 16px;
+  text-align: center;
+  padding: 16px;
+  font-size: 1.2rem;
   font-weight: bold;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.4s, opacity 0.4s;
+  z-index: 100;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.controls-bar #demo:hover {
-  background: #c0392b;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+.victoire-message.afficher {
+  transform: translateY(0);
+  opacity: 1;
 }
 
-.controls-bar #demo:disabled {
-  background: #bdc3c7;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
+/* --- Animation d'erreur --- */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
 }
